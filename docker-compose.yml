@@ -5,7 +5,7 @@ services:
       dockerfile: .Dockerfile
     container_name: api_tester_backend
     ports:
-      - "8081:8080" # Spring Boot defaults to 8080 inside the container; mapped to 8081 on Windows so it doesn't clash with frontend
+      - "8080:8080"   # <-- Backend now takes port 8080
     restart: unless-stopped
 
   frontend:
@@ -14,7 +14,7 @@ services:
       dockerfile: .Dockerfile
     container_name: api_tester_frontend
     ports:
-      - "8080:80"
+      - "3000:80"     # <-- Frontend moves to http://localhost:3000
     depends_on:
       - backend
     restart: unless-stopped
