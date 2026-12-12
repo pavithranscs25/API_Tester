@@ -6,8 +6,6 @@ services:
     container_name: api_tester_backend
     ports:
       - "5000:5000" # Replace 5000 with your backend's actual port
-    env_file:
-      - ./backend/.env # Remove this block if you don't use a .env file
     restart: unless-stopped
 
   frontend:
