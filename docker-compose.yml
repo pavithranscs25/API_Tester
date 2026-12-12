@@ -1,11 +1,11 @@
 services:
   backend:
     build:
-      context: ./backend
+      context: ./backend/api-tester-backend
       dockerfile: .Dockerfile
     container_name: api_tester_backend
     ports:
-      - "5000:5000" # Replace 5000 with your backend's actual port
+      - "8081:8080" # Spring Boot defaults to 8080 inside the container; mapped to 8081 on Windows so it doesn't clash with frontend
     restart: unless-stopped
 
   frontend:
