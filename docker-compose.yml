@@ -1,0 +1,22 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: .Dockerfile
+    container_name: api_tester_backend
+    ports:
+      - "5000:5000" # Replace 5000 with your backend's actual port
+    env_file:
+      - ./backend/.env # Remove this block if you don't use a .env file
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: .Dockerfile
+    container_name: api_tester_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
