@@ -15,12 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: maven
+      - name: java irukiya?
+        runs: java --version
+
+      - name: mvn irukiya?
+        runs: mvn --version 
 
       - name: Build
         working-directory: backend/api-tester-backend
