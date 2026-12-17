@@ -21,13 +21,6 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-
-      - name: java irukiya?
-        run: java --version
-
-      - name: mvn irukiya?
-        run: mvn --version 
-
       - name: Build
         working-directory: backend/api-tester-backend
         run: chmod +x mvnw && ./mvnw clean install -DskipTests=true
