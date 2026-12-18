@@ -31,7 +31,7 @@ jobs:
 
       - name: docker image building
         working-directory: backend/api-tester-backend
-        run: docker build -f .Dockerfile -t api-tester-backend:github-actions .
+        run: docker build -f .Dockerfile -t pavithran018/api-tester-backend:github-actions .
 
       - name: docker images check
         run: docker images
@@ -43,6 +43,6 @@ jobs:
           password: ${{secrets.DOCKERHUB_TOKEN}}
 
       - name: docker push
-        run: docker push api-tester-backend:github-actions
+        run: docker push pavithran018/api-tester-backend:github-actions
 
       
